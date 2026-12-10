@@ -1,0 +1,17 @@
+{
+  "name": "agent-bridge",
+  "version": "0.1.0",
+  "description": "A local-first communication hub for AI agents and browser sessions.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24.15.0" },
+  "bin": { "agent-bridge": "dist/cli.js" },
+  "files": ["dist", "browser-extension", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts"
+  },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.2", "zod": "^4.1.12" },
+  "devDependencies": { "@types/node": "^24.10.1", "tsx": "^4.20.6", "typescript": "^5.9.3" }
+}
