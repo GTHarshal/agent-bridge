@@ -29,10 +29,9 @@ git clone https://github.com/GTHarshal/agent-bridge.git
 cd agent-bridge
 npm ci
 npm run build
-npm link
 ```
 
-This project is not published to npm yet. When it is published, the MCP command can be run with `npx --yes agent-bridge mcp`.
+This project is not published to npm. The unscoped npm name `agent-bridge` is already used by another package, so **do not run `npx agent-bridge`** expecting this project. Start commands from this clone with `node dist/cli.js ...` until a maintainer publishes a distinct scoped package.
 
 ## Connect an MCP client
 
@@ -43,7 +42,7 @@ Configure the client to launch the stdio server. Example JSON for clients using 
   "mcpServers": {
     "agent-bridge": {
       "command": "node",
-    "args": ["/path/to/agent-bridge/dist/cli.js", "mcp"]
+      "args": ["/path/to/agent-bridge/dist/cli.js", "mcp"]
     }
   }
 }
@@ -62,7 +61,7 @@ Each client launches its own MCP process; they share the same local SQLite file.
 
 ## Connect the browser
 
-1. Build the project and start the local capture service: `agent-bridge serve`.
+1. Build the project and start the local capture service from the repository: `node dist/cli.js serve`.
 2. Copy the token printed in that terminal.
 3. Open `chrome://extensions`, turn on **Developer mode**, and choose **Load unpacked**. Select this repository's `browser-extension` folder.
 4. Open the extension popup, paste the token, and save it.
